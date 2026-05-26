@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Все автомобили - BATUMI ELITE</title>
+    <meta
+      name="description"
+      content="Каталог автомобилей BATUMI ELITE для аренды в Батуми и поездок по Грузии."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121414'/%3E%3Cpath d='M13 38h38l-5-12H20l-7 12Zm7 10a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm24 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z' fill='%23e9c349'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Poiret+One&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Основная навигация">
+        <a class="brand" href="../index.html" aria-label="BATUMI ELITE">BATUMI ELITE</a>
+        <div class="nav-links" id="site-menu">
+          <a href="../index.html" data-i18n="nav.home">Главная</a>
+          <a href="index.html" data-i18n="nav.catalog">Каталог</a>
+        </div>
+        <div class="nav-actions">
+          <div class="language-switcher">
+            <button class="icon-button language-toggle" type="button" aria-label="Переключить язык" aria-expanded="false">
+              <span class="material-symbols-outlined">language</span>
+              <span class="language-current">RU</span>
+            </button>
+            <div class="language-menu" aria-label="Выбор языка">
+              <button type="button" data-lang="ru">RU</button>
+              <button type="button" data-lang="en">EN</button>
+            </div>
+          </div>
+          <a class="button button-small button-primary" href="../index.html#contact" data-i18n="nav.contact">Связаться</a>
+          <button
+            class="burger"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="site-menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="catalog-hero">
+        <div class="container catalog-hero__content">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="../index.html" data-i18n="nav.home">Главная</a>
+            <span>/</span>
+            <span data-i18n="catalog.title">Все автомобили</span>
+          </nav>
+          <h1 data-i18n="catalog.title">Все автомобили</h1>
+          <p data-i18n="catalog.subtitle">Выберите автомобиль под ваш маршрут, бюджет и формат поездки по Грузии.</p>
+        </div>
+      </section>
+
+      <section class="section container catalog-section">
+        <div class="catalog-toolbar">
+          <form class="catalog-filters" data-catalog-filters>
+            <label class="field filter-search">
+              <span data-i18n="catalog.filters.search">Поиск по названию авто</span>
+              <span class="control">
+                <span class="material-symbols-outlined">search</span>
+                <input type="search" name="query" placeholder="Например, Mustang" />
+              </span>
+            </label>
+            <label class="field">
+              <span data-i18n="catalog.filters.class">Класс авто</span>
+              <span class="control">
+                <select name="class">
+                  <option value="all">Все</option>
+                  <option value="suv">SUV</option>
+                  <option value="convertible">Кабриолет</option>
+                </select>
+              </span>
+            </label>
+            <label class="field">
+              <span data-i18n="catalog.filters.sort">Сортировка</span>
+              <span class="control">
+                <select name="sort">
+                  <option value="default">По умолчанию</option>
+                  <option value="price-asc">Сначала дешевле</option>
+                  <option value="price-desc">Сначала дороже</option>
+                </select>
+              </span>
+            </label>
+            <button class="button button-outline filter-reset" type="reset" data-i18n="catalog.filters.reset">Сбросить</button>
+          </form>
+          <div class="catalog-meta">
+            <span data-i18n="catalog.found">Найдено</span>
+            <strong data-catalog-count>0 из 0</strong>
+          </div>
+        </div>
+
+        <div class="car-grid catalog-grid" data-catalog-grid></div>
+      </section>
+    </main>
+
+    <footer class="footer catalog-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">BATUMI ELITE</a>
+          <p>
+            Надежный сервис проката автомобилей в Аджарии. Мы делаем ваши
+            поездки комфортными и безопасными.
+          </p>
+          <div class="socials">
+            <a href="#" aria-label="Социальные сети"><span class="material-symbols-outlined">share</span></a>
+            <a href="#" aria-label="Сайт"><span class="material-symbols-outlined">public</span></a>
+          </div>
+        </div>
+        <nav aria-label="Навигация в подвале">
+          <h3>Навигация</h3>
+          <a href="../index.html">О нас</a>
+          <a href="index.html" data-i18n="nav.catalog">Каталог</a>
+          <a href="../index.html#destinations">Направления</a>
+          <a href="../index.html#faq">Условия</a>
+        </nav>
+        <nav aria-label="Услуги">
+          <h3>Услуги</h3>
+          <a href="../index.html#contact">Трансфер в аэропорт</a>
+          <a href="../index.html#contact">Аренда с водителем</a>
+          <a href="../index.html#contact">Корпоративный тариф</a>
+          <a href="../index.html#contact">Детские кресла</a>
+        </nav>
+        <div class="footer-contacts">
+          <h3>Контакты</h3>
+          <p><span class="material-symbols-outlined">phone</span>+995 555 123 456</p>
+          <p><span class="material-symbols-outlined">mail</span>info@batumielite.com</p>
+          <p><span class="material-symbols-outlined">location_on</span>ул. Шота Руставели, 24, Батуми</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p data-i18n="footer.copy">© 2026 Batumi Concierge. Все права защищены.</p>
+        <div>
+          <a href="#" data-i18n="footer.terms">Условия</a>
+          <a href="#" data-i18n="footer.privacy">Конфиденциальность</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/cars.js"></script>
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>
