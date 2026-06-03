@@ -3,28 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BATUMI ELITE - аренда автомобилей в Батуми</title>
+    <title>Simon Car Rental - аренда автомобилей в Батуми</title>
     <meta
       name="description"
-      content="Премиальная аренда автомобилей в Батуми для поездок по Грузии."
+      content="Simon Car Rental - аренда автомобилей в Батуми для поездок по Грузии."
     />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121414'/%3E%3Cpath d='M13 38h38l-5-12H20l-7 12Zm7 10a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm24 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z' fill='%23e9c349'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Poiret+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=20260603contact" />
   </head>
   <body>
     <header class="site-header">
       <nav class="nav container" aria-label="Основная навигация">
-        <a class="brand" href="./" aria-label="BATUMI ELITE">BATUMI ELITE</a>
+        <a class="brand" href="./" aria-label="Simon Car Rental">Simon Car Rental</a>
         <div class="nav-links" id="site-menu">
           <a href="#top" data-i18n="nav.home">Главная</a>
           <a href="catalog/index.html" data-i18n="nav.catalog">Каталог</a>
@@ -60,8 +60,12 @@
       <section class="hero">
         <picture class="hero-media">
           <img
-            src="photo/1.png"
+            src="assets/images/hero-home.jpg"
+            width="1600"
+            height="800"
             alt="Черный кабриолет на набережной Батуми"
+            fetchpriority="high"
+            decoding="async"
           />
         </picture>
         <div class="hero-overlay"></div>
@@ -107,28 +111,28 @@
           </div>
           <div class="destination-grid">
             <article class="destination-card">
-              <img src="assets/images/destination-tbilisi.jpg?v=20260524" alt="Тбилиси ночью" />
+                  <img src="assets/images/destination-tbilisi.jpg?v=20260524" width="900" height="1200" loading="lazy" decoding="async" alt="Тбилиси ночью" />
               <div>
                 <h3 data-i18n="dest.tbilisi">Тбилиси</h3>
                 <p data-i18n="dest.tbilisi.price"></p>
               </div>
             </article>
             <article class="destination-card">
-              <img src="assets/images/destination-kazbegi.jpg?v=20260524" alt="Казбеги и горы Кавказа" />
+                  <img src="assets/images/destination-kazbegi.jpg?v=20260524" width="900" height="1200" loading="lazy" decoding="async" alt="Казбеги и горы Кавказа" />
               <div>
                 <h3 data-i18n="dest.kazbegi">Казбеги</h3>
                 <p data-i18n="dest.kazbegi.price"></p>
               </div>
             </article>
             <article class="destination-card">
-              <img src="assets/images/destination-mestia.jpg?v=20260524" alt="Местия в Сванетии" />
+                  <img src="assets/images/destination-mestia.jpg?v=20260524" width="900" height="1200" loading="lazy" decoding="async" alt="Местия в Сванетии" />
               <div>
                 <h3 data-i18n="dest.mestia">Местия</h3>
                 <p data-i18n="dest.mestia.price"></p>
               </div>
             </article>
             <article class="destination-card">
-              <img src="assets/images/destination-kutaisi.jpg?v=20260524" alt="Кутаиси" />
+                  <img src="assets/images/destination-kutaisi.jpg?v=20260524" width="900" height="1200" loading="lazy" decoding="async" alt="Кутаиси" />
               <div>
                 <h3 data-i18n="dest.kutaisi">Кутаиси</h3>
                 <p data-i18n="dest.kutaisi.price"></p>
@@ -196,65 +200,6 @@
         </div>
       </section>
 
-      <section class="section container">
-        <div class="section-head centered compact">
-          <h2 data-i18n="home.reviews.title">Отзывы клиентов</h2>
-        </div>
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="stars" aria-label="5 из 5">
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-            </div>
-            <p data-i18n="review.alex.text">
-              "Отличный сервис! Брали Mitsubishi Outlander для поездки в Казбеги. Машина была
-              идеально чистой, бак полный. Менеджер всегда был на связи."
-            </p>
-            <div class="review-author">
-              <span>А</span>
-              <div><strong data-i18n="review.alex.name">Александр П.</strong><small data-i18n="review.alex.country">Россия</small></div>
-            </div>
-          </article>
-          <article class="review-card">
-            <div class="stars" aria-label="5 из 5">
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-            </div>
-            <p data-i18n="review.marek.text">
-              "Лучшая аренда в Батуми. Брали Ford Mustang Cabriolet для поездок по
-              побережью. Машина яркая, ухоженная. Документы оформили за 5 минут."
-            </p>
-            <div class="review-author">
-              <span>M</span>
-              <div><strong>Marek Kowalski</strong><small>Poland</small></div>
-            </div>
-          </article>
-          <article class="review-card">
-            <div class="stars" aria-label="4.5 из 5">
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star</span>
-              <span class="material-symbols-outlined filled">star_half</span>
-            </div>
-            <p>
-              "Good professional service. Car was delivered to the airport on
-              time. Very fair pricing for the quality of cars they have."
-            </p>
-            <div class="review-author">
-              <span>J</span>
-              <div><strong>John D.</strong><small>UK</small></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section class="section container" id="contact">
         <div class="cta-card">
           <div class="cta-copy">
@@ -264,10 +209,10 @@
               автомобиль за 5 минут. Работаем без выходных.
             </p>
             <div class="cta-actions">
-              <a class="button messenger telegram" href="#" aria-label="Написать в Telegram">
-                <span class="material-symbols-outlined">send</span>Telegram
+              <a class="button messenger telegram" href="https://www.instagram.com/sem.vereshagin?igsh=MnZ1OWxkM3dpbjBw&utm_source=qr" target="_blank" rel="noopener" aria-label="Открыть Instagram">
+                <span class="material-symbols-outlined">photo_camera</span>Instagram
               </a>
-              <a class="button messenger whatsapp" href="#" aria-label="Написать в WhatsApp">
+              <a class="button messenger whatsapp" href="https://wa.me/995591058079" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
                 <span class="material-symbols-outlined">chat_bubble</span>WhatsApp
               </a>
             </div>
@@ -346,47 +291,33 @@
     <footer class="footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="#top">BATUMI ELITE</a>
+          <a class="brand" href="#top">Simon Car Rental</a>
           <p>
             Надежный сервис проката автомобилей в Аджарии. Мы делаем ваши
             поездки комфортными и безопасными.
           </p>
           <div class="socials">
-            <a href="#" aria-label="Социальные сети"><span class="material-symbols-outlined">share</span></a>
-            <a href="#" aria-label="Сайт"><span class="material-symbols-outlined">public</span></a>
+            <a href="https://wa.me/995591058079" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="material-symbols-outlined">share</span></a>
+            <a href="https://www.instagram.com/sem.vereshagin?igsh=MnZ1OWxkM3dpbjBw&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><span class="material-symbols-outlined">photo_camera</span></a>
+            <a href="./" aria-label="Сайт"><span class="material-symbols-outlined">public</span></a>
           </div>
         </div>
-        <nav aria-label="Навигация в подвале">
-          <h3>Навигация</h3>
-          <a href="#top">О нас</a>
-          <a href="catalog/index.html" data-i18n="nav.catalog">Каталог</a>
-          <a href="#destinations">Направления</a>
-          <a href="#faq">Условия</a>
-        </nav>
-        <nav aria-label="Услуги">
-          <h3>Услуги</h3>
-          <a href="#contact">Трансфер в аэропорт</a>
-          <a href="#contact">Аренда с водителем</a>
-          <a href="#contact">Корпоративный тариф</a>
-          <a href="#contact">Детские кресла</a>
-        </nav>
         <div class="footer-contacts">
           <h3>Контакты</h3>
-          <p><span class="material-symbols-outlined">phone</span>+995 555 123 456</p>
-          <p><span class="material-symbols-outlined">mail</span>info@batumielite.com</p>
-          <p><span class="material-symbols-outlined">location_on</span>ул. Шота Руставели, 24, Батуми</p>
+          <p><span class="material-symbols-outlined">phone</span>+995 591 058 079</p>
+          <p><span class="material-symbols-outlined">photo_camera</span><a href="https://www.instagram.com/sem.vereshagin?igsh=MnZ1OWxkM3dpbjBw&utm_source=qr" target="_blank" rel="noopener">Instagram</a></p>
         </div>
       </div>
       <div class="container footer-bottom">
-        <p data-i18n="footer.copy">© 2026 Batumi Concierge. Все права защищены.</p>
+        <p data-i18n="footer.copy">© 2026 Simon Car Rental. Все права защищены.</p>
         <div>
-          <a href="#" data-i18n="footer.terms">Условия</a>
-          <a href="#" data-i18n="footer.privacy">Конфиденциальность</a>
+          <a href="#faq" data-i18n="footer.terms">Условия</a>
+          <a href="https://www.instagram.com/sem.vereshagin?igsh=MnZ1OWxkM3dpbjBw&utm_source=qr" target="_blank" rel="noopener" data-i18n="footer.privacy">Instagram</a>
         </div>
       </div>
     </footer>
 
-    <script src="assets/js/cars.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/cars.js?v=20260531qa"></script>
+    <script src="assets/js/main.js?v=20260603express-only"></script>
   </body>
 </html>

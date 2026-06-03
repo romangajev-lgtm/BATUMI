@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админка - Simon Car Rental</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section class="login-panel" data-login-panel>
+        <div class="login-card">
+          <p class="eyebrow">Simon Car Rental</p>
+          <h1>Вход в админку</h1>
+          <form data-login-form>
+            <label>
+              <span>Логин</span>
+              <input name="login" autocomplete="username" required />
+            </label>
+            <label>
+              <span>Пароль</span>
+              <input name="password" type="password" autocomplete="current-password" required />
+            </label>
+            <button class="button button-primary" type="submit">Войти</button>
+            <p class="status" data-login-status role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="workspace is-hidden" data-workspace>
+        <aside class="sidebar">
+          <a class="brand" href="/" target="_blank" rel="noopener">Simon Car Rental</a>
+          <nav class="tabs" aria-label="Разделы админки">
+            <button class="is-active" type="button" data-tab="cars">Автомобили</button>
+            <button type="button" data-tab="site">Главная</button>
+            <button type="button" data-tab="directions">Направления</button>
+            <button type="button" data-tab="faq">FAQ</button>
+            <button type="button" data-tab="contacts">Контакты</button>
+          </nav>
+          <button class="button button-outline" type="button" data-logout>Выйти</button>
+        </aside>
+
+        <section class="content">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">JSON CMS</p>
+              <h1 data-section-title>Автомобили</h1>
+            </div>
+            <p class="save-status" data-save-status role="status"></p>
+          </header>
+
+          <section class="panel" data-panel="cars">
+            <div class="panel-head">
+              <div>
+                <h2>Каталог автомобилей</h2>
+                <p>Добавляйте машины, цены, характеристики, видимость и фотографии.</p>
+              </div>
+              <div class="panel-actions">
+                <button class="button button-outline" type="button" data-add-car>Добавить</button>
+                <button class="button button-primary" type="button" data-save="cars">Сохранить автомобили</button>
+              </div>
+            </div>
+            <div class="cars-layout">
+              <div class="item-list" data-car-list></div>
+              <form class="editor-form" data-car-form></form>
+            </div>
+          </section>
+
+          <section class="panel is-hidden" data-panel="site">
+            <div class="panel-head">
+              <div>
+                <h2>Главная страница</h2>
+                <p>Hero, кнопки, бейджи и заголовки основных секций.</p>
+              </div>
+              <button class="button button-primary" type="button" data-save="site">Сохранить главную</button>
+            </div>
+            <form class="editor-grid" data-site-form></form>
+          </section>
+
+          <section class="panel is-hidden" data-panel="directions">
+            <div class="panel-head">
+              <div>
+                <h2>Направления</h2>
+                <p>Карточки маршрутов на главной странице.</p>
+              </div>
+              <div class="panel-actions">
+                <button class="button button-outline" type="button" data-add-direction>Добавить</button>
+                <button class="button button-primary" type="button" data-save="directions">Сохранить направления</button>
+              </div>
+            </div>
+            <div class="stack" data-directions-form></div>
+          </section>
+
+          <section class="panel is-hidden" data-panel="faq">
+            <div class="panel-head">
+              <div>
+                <h2>FAQ</h2>
+                <p>Вопросы и ответы, порядок и видимость.</p>
+              </div>
+              <div class="panel-actions">
+                <button class="button button-outline" type="button" data-add-faq>Добавить</button>
+                <button class="button button-primary" type="button" data-save="faq">Сохранить FAQ</button>
+              </div>
+            </div>
+            <div class="stack" data-faq-form></div>
+          </section>
+
+          <section class="panel is-hidden" data-panel="contacts">
+            <div class="panel-head">
+              <div>
+                <h2>Контакты</h2>
+                <p>WhatsApp, email, адрес, ссылки и текст footer.</p>
+              </div>
+              <button class="button button-primary" type="button" data-save="contacts">Сохранить контакты</button>
+            </div>
+            <form class="editor-grid" data-contacts-form></form>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>

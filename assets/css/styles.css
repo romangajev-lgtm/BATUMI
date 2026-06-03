@@ -22,6 +22,22 @@
 }
 
 @font-face {
+  font-family: "Druk Text Wide Cyr";
+  src: url("../../TXT/druktextwidecyr-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display/PlayfairDisplay.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Russo One";
   src: url("../fonts/russo-one/RussoOne-Regular.woff2") format("woff2");
   font-style: normal;
@@ -214,10 +230,13 @@ select {
 }
 
 .brand {
-  font-family: "Russo One", "Hanken Grotesk", Inter, sans-serif;
-  font-size: clamp(22px, 2.05vw, 38px);
-  font-weight: 400;
-  line-height: 0.95;
+  display: inline-flex;
+  align-items: center;
+  font-family: "Druk Text Wide Cyr", "Russo One", "Hanken Grotesk", Inter, sans-serif;
+  font-size: clamp(18px, 1.5vw, 30px);
+  font-weight: 700;
+  min-height: 44px;
+  line-height: 1.2;
   letter-spacing: 0;
   color: #f4f4f4;
   white-space: nowrap;
@@ -231,6 +250,9 @@ select {
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
@@ -463,9 +485,11 @@ select {
 
 .hero h1 {
   max-width: 620px;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(44px, 5.25vw, 74px);
   line-height: 1.08;
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5);
 }
 
@@ -529,6 +553,7 @@ select {
 }
 
 .field {
+  position: relative;
   display: grid;
   gap: 8px;
   color: var(--muted);
@@ -553,6 +578,7 @@ select {
 .control input,
 .control select {
   width: 100%;
+  min-height: 50px;
   min-width: 0;
   border: 0;
   outline: 0;
@@ -624,6 +650,9 @@ select {
 }
 
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--gold);
   font-size: 14px;
   font-weight: 700;
@@ -635,15 +664,13 @@ select {
   text-decoration-thickness: 2px;
 }
 
-.car-grid,
-.reviews-grid {
+.car-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.car-card,
-.review-card {
+.car-card {
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -655,8 +682,7 @@ select {
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.car-card:hover,
-.review-card:hover {
+.car-card:hover {
   border-color: rgba(233, 195, 73, 0.34);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.32);
 }
@@ -674,9 +700,8 @@ select {
   inset: -16px;
   z-index: 0;
   background: var(--car-image-bg, none) center / cover no-repeat;
-  filter: blur(13px) saturate(1.06) brightness(0.88);
-  opacity: 0.95;
-  transform: scale(1.08);
+  opacity: 0.32;
+  transform: scale(1.02);
 }
 
 .car-image::after {
@@ -924,7 +949,7 @@ select {
   background:
     linear-gradient(90deg, rgba(18, 20, 20, 0.96) 0%, rgba(18, 20, 20, 0.76) 42%, rgba(18, 20, 20, 0.5) 100%),
     linear-gradient(0deg, rgba(18, 20, 20, 0.38), rgba(18, 20, 20, 0.12)),
-    url("../../photo/4.png") center / cover no-repeat,
+    url("../images/catalog-hero.jpg") center / cover no-repeat,
     var(--surface-lowest);
   border-bottom: 1px solid rgba(67, 71, 80, 0.28);
 }
@@ -953,6 +978,9 @@ select {
 }
 
 .breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--gold);
   font-weight: 700;
 }
@@ -1124,7 +1152,7 @@ select {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 16px;
 }
 
 .booking-modal.is-open {
@@ -1142,19 +1170,19 @@ select {
   position: relative;
   z-index: 1;
   width: min(100%, 640px);
-  max-height: min(820px, calc(100vh - 32px));
-  overflow: auto;
+  max-height: calc(100vh - 32px);
+  overflow: visible;
   border: 1px solid rgba(67, 71, 80, 0.58);
   border-radius: 14px;
   background: var(--surface);
   box-shadow: 0 26px 80px rgba(0, 0, 0, 0.62);
-  padding: clamp(24px, 4vw, 36px);
+  padding: clamp(18px, 2.6vw, 26px);
 }
 
 .booking-modal__close {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: 16px;
+  right: 16px;
   display: grid;
   place-items: center;
   width: 40px;
@@ -1167,7 +1195,7 @@ select {
 }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   color: var(--gold);
   font-size: 12px;
   font-weight: 800;
@@ -1178,12 +1206,12 @@ select {
 .booking-modal h2 {
   margin: 0;
   font-family: var(--display-font);
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: clamp(28px, 3.5vw, 38px);
   line-height: 1.12;
 }
 
 .selected-car {
-  margin: 14px 0 24px;
+  margin: 10px 0 18px;
   color: var(--muted);
 }
 
@@ -1193,28 +1221,159 @@ select {
 
 .modal-form {
   display: grid;
-  gap: 16px;
+  gap: 10px;
 }
 
 .modal-form__dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .modal-form .control input {
   padding-inline: 14px;
 }
 
+.modal-form .field {
+  gap: 6px;
+}
+
+.modal-form .control {
+  min-height: 48px;
+}
+
+.modal-form .control input {
+  min-height: 46px;
+}
+
+.date-control {
+  cursor: pointer;
+}
+
+.date-control input {
+  cursor: pointer;
+}
+
+.date-control__icon {
+  flex: 0 0 auto;
+  margin-inline: 0 14px;
+  color: var(--gold);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.date-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: none;
+  width: min(100%, 320px);
+  padding: 14px;
+  border: 1px solid rgba(233, 195, 73, 0.34);
+  border-radius: var(--radius);
+  background: rgba(18, 20, 20, 0.98);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58);
+}
+
+.date-popover.is-open {
+  display: grid;
+  gap: 12px;
+}
+
+.date-popover__header {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-popover__header strong {
+  color: var(--text);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.date-popover__header button,
+.date-popover__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.date-popover__header button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(67, 71, 80, 0.72);
+  border-radius: 50%;
+}
+
+.date-popover__header button:hover,
+.date-popover__header button:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(233, 195, 73, 0.1);
+}
+
+.date-popover__weekdays,
+.date-popover__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.date-popover__weekdays span {
+  color: var(--dim);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.date-popover__day,
+.date-popover__empty {
+  aspect-ratio: 1;
+}
+
+.date-popover__day {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.date-popover__day:hover,
+.date-popover__day:focus-visible {
+  border-color: rgba(233, 195, 73, 0.42);
+  color: var(--gold);
+  background: rgba(233, 195, 73, 0.1);
+}
+
+.date-popover__day.is-today {
+  color: var(--gold);
+}
+
+.date-popover__day.is-selected {
+  color: var(--gold-dark);
+  background: var(--gold);
+}
+
 .modal-form textarea {
   width: 100%;
   resize: vertical;
-  min-height: 118px;
+  min-height: 68px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-low);
   color: var(--text);
-  padding: 14px;
+  padding: 12px 14px;
   outline: 0;
 }
 
@@ -1223,10 +1382,20 @@ select {
 }
 
 .form-success {
-  min-height: 22px;
+  min-height: 20px;
   margin: 0;
   color: var(--gold);
   font-weight: 700;
+}
+
+.form-success.is-error {
+  color: #ff9f9f;
+}
+
+button:disabled,
+.button:disabled {
+  cursor: wait;
+  opacity: 0.68;
 }
 
 .destination-grid {
@@ -1350,59 +1519,6 @@ select {
   background: var(--gold);
   color: var(--gold-dark);
   font-weight: 800;
-}
-
-.review-card {
-  padding: 24px;
-}
-
-.stars {
-  display: flex;
-  gap: 2px;
-  color: var(--gold);
-  margin-bottom: 18px;
-}
-
-.stars .material-symbols-outlined {
-  font-size: 20px;
-}
-
-.review-card p {
-  margin: 0 0 24px;
-  color: var(--text);
-  font-style: italic;
-}
-
-.review-author {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: auto;
-}
-
-.review-author > span {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(175, 141, 17, 0.22);
-  color: var(--gold);
-  font-weight: 800;
-}
-
-.review-author strong,
-.review-author small {
-  display: block;
-}
-
-.review-author strong {
-  font-size: 14px;
-}
-
-.review-author small {
-  color: var(--muted);
-  font-size: 12px;
 }
 
 .cta-card {
@@ -1535,7 +1651,7 @@ select {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
   gap: 48px;
 }
 
@@ -1576,20 +1692,6 @@ select {
   font-size: 14px;
 }
 
-.footer nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer nav a {
-  color: var(--muted);
-}
-
-.footer nav a:hover {
-  color: var(--gold);
-}
-
 .footer-contacts {
   display: grid;
   align-content: start;
@@ -1606,6 +1708,14 @@ select {
 .footer-contacts .material-symbols-outlined {
   color: var(--gold);
   font-size: 20px;
+}
+
+.footer-contacts a {
+  color: var(--muted);
+}
+
+.footer-contacts a:hover {
+  color: var(--gold);
 }
 
 .footer-bottom {
@@ -1674,8 +1784,7 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .car-grid,
-  .reviews-grid {
+  .car-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1721,7 +1830,7 @@ select {
     padding: 12px var(--gutter) 20px;
     border-bottom: 1px solid rgba(67, 71, 80, 0.34);
     background: rgba(12, 15, 15, 0.98);
-    transform: translateY(-120%);
+    transform: translateY(calc(-100% - 72px));
     pointer-events: none;
     transition: transform 180ms ease;
   }
@@ -1863,7 +1972,8 @@ select {
   }
 
   .modal-form__dates {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .cta-car {
@@ -1893,7 +2003,7 @@ select {
   }
 
   .brand {
-    font-size: 26px;
+    font-size: clamp(13px, 4vw, 16px);
   }
 
   .icon-button {
@@ -1950,7 +2060,6 @@ select {
 
   .destination-grid,
   .benefits-grid,
-  .reviews-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1968,11 +2077,58 @@ select {
   }
 
   .booking-modal {
-    padding: 12px;
+    padding: 10px;
   }
 
   .booking-modal__dialog {
-    max-height: calc(100vh - 24px);
-    padding: 22px;
+    max-height: calc(100vh - 20px);
+    padding: 16px;
+  }
+
+  .booking-modal__close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .booking-modal h2 {
+    font-size: 26px;
+  }
+
+  .modal-form {
+    gap: 8px;
+  }
+
+  .modal-form .field {
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .selected-car {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .modal-form .control {
+    min-height: 42px;
+  }
+
+  .modal-form .control input {
+    min-height: 40px;
+  }
+
+  .modal-form .date-control input {
+    padding-inline: 10px 4px;
+    font-size: 12px;
+  }
+
+  .date-control__icon {
+    margin-inline: 0 8px;
+    font-size: 18px;
+  }
+
+  .modal-form textarea {
+    min-height: 52px;
   }
 }

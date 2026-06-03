@@ -1,0 +1,54 @@
+[
+  {
+    "id": "tbilisi",
+    "title": {
+      "ru": "Тбилиси",
+      "en": "Tbilisi"
+    },
+    "description": {
+      "ru": "",
+      "en": ""
+    },
+    "image": "/assets/images/destination-tbilisi.jpg?v=20260524",
+    "isVisible": true
+  },
+  {
+    "id": "kazbegi",
+    "title": {
+      "ru": "Казбеги",
+      "en": "Kazbegi"
+    },
+    "description": {
+      "ru": "",
+      "en": ""
+    },
+    "image": "/assets/images/destination-kazbegi.jpg?v=20260524",
+    "isVisible": true
+  },
+  {
+    "id": "mestia",
+    "title": {
+      "ru": "Местия",
+      "en": "Mestia"
+    },
+    "description": {
+      "ru": "",
+      "en": ""
+    },
+    "image": "/assets/images/destination-mestia.jpg?v=20260524",
+    "isVisible": true
+  },
+  {
+    "id": "kutaisi",
+    "title": {
+      "ru": "Кутаиси",
+      "en": "Kutaisi"
+    },
+    "description": {
+      "ru": "",
+      "en": ""
+    },
+    "image": "/assets/images/destination-kutaisi.jpg?v=20260524",
+    "isVisible": true
+  }
+]

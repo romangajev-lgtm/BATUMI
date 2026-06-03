@@ -1,0 +1,50 @@
+[
+  {
+    "id": "docs",
+    "question": {
+      "ru": "Какие документы нужны для аренды?",
+      "en": "What documents are required for rental?"
+    },
+    "answer": {
+      "ru": "Для оформления договора необходимы паспорт и водительское удостоверение. Стаж вождения должен быть не менее 2 лет.",
+      "en": "A passport and driver's license are required to sign the agreement. Driving experience must be at least 2 years."
+    },
+    "isVisible": true
+  },
+  {
+    "id": "city",
+    "question": {
+      "ru": "Есть ли ограничения по городу?",
+      "en": "Are there city restrictions?"
+    },
+    "answer": {
+      "ru": "Поездки по Батуми и Грузии доступны без ограничений. Выезд за пределы страны согласовывается отдельно.",
+      "en": "Trips around Batumi and Georgia are available without restrictions. International travel is agreed separately."
+    },
+    "isVisible": true
+  },
+  {
+    "id": "deposit",
+    "question": {
+      "ru": "Размер страхового депозита?",
+      "en": "What is the insurance deposit?"
+    },
+    "answer": {
+      "ru": "Депозит зависит от класса автомобиля и фиксируется до бронирования. Мы заранее сообщаем сумму без скрытых условий.",
+      "en": "The deposit depends on the car class and is confirmed before booking. We always state the amount in advance."
+    },
+    "isVisible": true
+  },
+  {
+    "id": "cross-border",
+    "question": {
+      "ru": "Можно ли выехать в Армению или Турцию?",
+      "en": "Can I drive to Armenia or Turkey?"
+    },
+    "answer": {
+      "ru": "Да, для международной поездки подготовим документы и страховку. Маршрут нужно согласовать до выдачи автомобиля.",
+      "en": "Yes, we can prepare documents and insurance for international trips. The route must be agreed before car delivery."
+    },
+    "isVisible": true
+  }
+]

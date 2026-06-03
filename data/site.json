@@ -1,0 +1,43 @@
+{
+  "heroImage": "/assets/images/hero-home.jpg",
+  "translations": {
+    "ru": {
+      "home.hero.title": "Аренда автомобилей в Батуми",
+      "home.hero.text": "Комфортные авто для поездок по Грузии - аккуратные модели для города, трассы и горных маршрутов. Прозрачные условия и быстрая подача.",
+      "home.hero.choose": "Выбрать авто",
+      "home.hero.request": "Оставить заявку",
+      "home.badges.noFees": "Без скрытых платежей",
+      "home.badges.delivery": "Подача авто",
+      "home.badges.fast": "Быстрое бронирование",
+      "home.fleet.title": "Наш автопарк",
+      "home.fleet.text": "Только проверенные автомобили в идеальном состоянии",
+      "home.fleet.all": "Посмотреть все",
+      "home.destinations.title": "Направления для поездок",
+      "home.destinations.text": "Откройте для себя всю Грузию на комфортном автомобиле - от побережья Батуми до заснеженных вершин Сванетии.",
+      "home.why.title": "Почему выбирают нас",
+      "home.steps.title": "Как забронировать",
+      "home.cta.title": "Нужен автомобиль сегодня?",
+      "home.cta.text": "Свяжитесь с нами прямо сейчас, и мы подберем лучший свободный автомобиль за 5 минут. Работаем без выходных.",
+      "home.faq.title": "Часто задаваемые вопросы"
+    },
+    "en": {
+      "home.hero.title": "Car rental in Batumi",
+      "home.hero.text": "Comfortable cars for trips across Georgia - tidy models for the city, highways and mountain routes. Transparent terms and fast delivery.",
+      "home.hero.choose": "Choose a car",
+      "home.hero.request": "Send request",
+      "home.badges.noFees": "No hidden fees",
+      "home.badges.delivery": "Car delivery",
+      "home.badges.fast": "Fast booking",
+      "home.fleet.title": "Our fleet",
+      "home.fleet.text": "Only inspected cars in excellent condition",
+      "home.fleet.all": "View all",
+      "home.destinations.title": "Trip destinations",
+      "home.destinations.text": "Discover Georgia in a comfortable car - from the Batumi coast to the snowy peaks of Svaneti.",
+      "home.why.title": "Why choose us",
+      "home.steps.title": "How to book",
+      "home.cta.title": "Need a car today?",
+      "home.cta.text": "Contact us now and we will find the best available car in 5 minutes. We work every day.",
+      "home.faq.title": "FAQ"
+    }
+  }
+}

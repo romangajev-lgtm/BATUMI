@@ -1,6 +1,9 @@
 .playwright-mcp/
+node_modules/
+.env
+backups/
+server.*.log
 CAR/
 TXT/
 design-reference/
 stitch_premium_batumi_car_rental.zip
-

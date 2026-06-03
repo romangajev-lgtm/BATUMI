@@ -3,6 +3,7 @@ const burger = document.querySelector(".burger");
 const menu = document.querySelector("#site-menu");
 const bookingForm = document.querySelector(".booking-form");
 const cars = window.BATUMI_CARS ?? [];
+const publicData = window.BATUMI_PUBLIC ?? {};
 const transitionOverlay = document.createElement("div");
 transitionOverlay.className = "page-transition";
 transitionOverlay.setAttribute("aria-hidden", "true");
@@ -52,7 +53,6 @@ const translations = {
     "home.destinations.text": "Откройте для себя всю Грузию на комфортном автомобиле - от побережья Батуми до заснеженных вершин Сванетии.",
     "home.why.title": "Почему выбирают нас",
     "home.steps.title": "Как забронировать",
-    "home.reviews.title": "Отзывы клиентов",
     "home.cta.title": "Нужен автомобиль сегодня?",
     "home.cta.text": "Свяжитесь с нами прямо сейчас, и мы подберем лучший свободный автомобиль за 5 минут. Работаем без выходных.",
     "home.faq.title": "Часто задаваемые вопросы",
@@ -89,10 +89,6 @@ const translations = {
     "step.confirm.text": "Менеджер свяжется для уточнения деталей",
     "step.drive.title": "Поехали",
     "step.drive.text": "Получите ключи и наслаждайтесь поездкой",
-    "review.alex.text": "\"Отличный сервис! Брали Mitsubishi Outlander для поездки в Казбеги. Машина была идеально чистой, бак полный. Менеджер всегда был на связи.\"",
-    "review.alex.name": "Александр П.",
-    "review.alex.country": "Россия",
-    "review.marek.text": "\"Лучшая аренда в Батуми. Брали Ford Mustang Cabriolet для поездок по побережью. Машина яркая, ухоженная, документы оформили за 5 минут.\"",
     "faq.docs.question": "Какие документы нужны для аренды?",
     "faq.docs.answer": "Для оформления договора необходимы паспорт и водительское удостоверение. Стаж вождения должен быть не менее 2 лет.",
     "faq.city.question": "Есть ли ограничения по городу?",
@@ -101,20 +97,11 @@ const translations = {
     "faq.deposit.answer": "Депозит зависит от класса автомобиля и фиксируется до бронирования. Мы заранее сообщаем сумму без скрытых условий.",
     "faq.cross.question": "Можно ли выехать в Армению или Турцию?",
     "faq.cross.answer": "Да, для международной поездки подготовим документы и страховку. Маршрут нужно согласовать до выдачи автомобиля.",
-    "footer.description": "Надежный сервис проката автомобилей в Аджарии. Мы делаем ваши поездки комфортными и безопасными.",
-    "footer.navigation": "Навигация",
-    "footer.about": "О нас",
-    "footer.destinations": "Направления",
-    "footer.conditions": "Условия",
-    "footer.services": "Услуги",
-    "footer.airport": "Трансфер в аэропорт",
-    "footer.driver": "Аренда с водителем",
-    "footer.corporate": "Корпоративный тариф",
-    "footer.childSeats": "Детские кресла",
+    "footer.description": "Simon Car Rental - надежный сервис проката автомобилей в Аджарии. Мы делаем ваши поездки комфортными и безопасными.",
     "footer.contacts": "Контакты",
     "footer.terms": "Условия",
-    "footer.privacy": "Конфиденциальность",
-    "footer.copy": "© 2026 Batumi Concierge. Все права защищены.",
+    "footer.privacy": "Instagram",
+    "footer.copy": "© 2026 Simon Car Rental. Все права защищены.",
     "car.class.economy": "Эконом",
     "car.class.sedan": "Седан",
     "car.class.suvPlural": "Внедорожники",
@@ -148,7 +135,6 @@ const translations = {
     "home.destinations.text": "Discover Georgia in a comfortable car - from the Batumi coast to the snowy peaks of Svaneti.",
     "home.why.title": "Why choose us",
     "home.steps.title": "How to book",
-    "home.reviews.title": "Client reviews",
     "home.cta.title": "Need a car today?",
     "home.cta.text": "Contact us now and we will find the best available car in 5 minutes. We work every day.",
     "home.faq.title": "FAQ",
@@ -185,10 +171,6 @@ const translations = {
     "step.confirm.text": "A manager will contact you to clarify the details",
     "step.drive.title": "Drive",
     "step.drive.text": "Get the keys and enjoy your trip",
-    "review.alex.text": "\"Excellent service! We took the Mitsubishi Outlander for a trip to Kazbegi. The car was perfectly clean, the tank was full, and the manager was always in touch.\"",
-    "review.alex.name": "Alexander P.",
-    "review.alex.country": "Russia",
-    "review.marek.text": "\"The best rental in Batumi. We took the Ford Mustang Cabriolet for coastal drives. Bright, well-kept car. Documents were ready in 5 minutes.\"",
     "faq.docs.question": "What documents are required for rental?",
     "faq.docs.answer": "A passport and driver's license are required to sign the agreement. Driving experience must be at least 2 years.",
     "faq.city.question": "Are there city restrictions?",
@@ -197,20 +179,11 @@ const translations = {
     "faq.deposit.answer": "The deposit depends on the car class and is confirmed before booking. We always state the amount in advance.",
     "faq.cross.question": "Can I drive to Armenia or Turkey?",
     "faq.cross.answer": "Yes, we can prepare documents and insurance for international trips. The route must be agreed before car delivery.",
-    "footer.description": "Reliable car rental service in Adjara. We make your trips comfortable and safe.",
-    "footer.navigation": "Navigation",
-    "footer.about": "About us",
-    "footer.destinations": "Destinations",
-    "footer.conditions": "Terms",
-    "footer.services": "Services",
-    "footer.airport": "Airport transfer",
-    "footer.driver": "Car with driver",
-    "footer.corporate": "Corporate rate",
-    "footer.childSeats": "Child seats",
+    "footer.description": "Simon Car Rental - reliable car rental service in Adjara. We make your trips comfortable and safe.",
     "footer.contacts": "Contacts",
     "footer.terms": "Terms",
-    "footer.privacy": "Privacy",
-    "footer.copy": "© 2026 Batumi Concierge. All rights reserved.",
+    "footer.privacy": "Instagram",
+    "footer.copy": "© 2026 Simon Car Rental. All rights reserved.",
     "car.class.economy": "Economy",
     "car.class.sedan": "Sedan",
     "car.class.suvPlural": "SUVs",
@@ -246,6 +219,12 @@ const carLabels = {
   },
 };
 
+if (publicData.site?.translations) {
+  Object.entries(publicData.site.translations).forEach(([lang, dictionary]) => {
+    translations[lang] = { ...(translations[lang] || {}), ...dictionary };
+  });
+}
+
 let currentLanguage = localStorage.getItem("batumi-lang") || "ru";
 
 function t(key) {
@@ -272,6 +251,7 @@ function applyLanguage(lang) {
   });
   translateFooterFallbacks();
   translateCatalogSelects();
+  renderDynamicContent();
   localStorage.setItem("batumi-lang", currentLanguage);
 }
 
@@ -280,24 +260,129 @@ function translateFooterFallbacks() {
   if (!footer) return;
   const brandText = footer.querySelector(".footer-brand p");
   if (brandText) brandText.textContent = t("footer.description");
-  const columns = footer.querySelectorAll("nav, .footer-contacts");
-  if (columns[0]) {
-    columns[0].querySelector("h3").textContent = t("footer.navigation");
-    const links = columns[0].querySelectorAll("a");
-    if (links[0]) links[0].textContent = t("footer.about");
-    if (links[1]) links[1].textContent = t("nav.catalog");
-    if (links[2]) links[2].textContent = t("footer.destinations");
-    if (links[3]) links[3].textContent = t("footer.conditions");
-  }
-  if (columns[1]) {
-    columns[1].querySelector("h3").textContent = t("footer.services");
-    const links = columns[1].querySelectorAll("a");
-    if (links[0]) links[0].textContent = t("footer.airport");
-    if (links[1]) links[1].textContent = t("footer.driver");
-    if (links[2]) links[2].textContent = t("footer.corporate");
-    if (links[3]) links[3].textContent = t("footer.childSeats");
-  }
-  if (columns[2]?.querySelector("h3")) columns[2].querySelector("h3").textContent = t("footer.contacts");
+  const contactsTitle = footer.querySelector(".footer-contacts h3");
+  if (contactsTitle) contactsTitle.textContent = t("footer.contacts");
+}
+
+function localized(value) {
+  if (!value || typeof value !== "object") return value || "";
+  return value[currentLanguage] ?? value.ru ?? value.en ?? "";
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getPageRelativePath(path) {
+  if (!path) return "";
+  if (/^(https?:|data:|blob:|mailto:|tel:)/.test(path)) return path;
+  const clean = path.replace(/^\//, "");
+  const prefix = window.location.pathname.includes("/catalog") ? "../" : "";
+  return `${prefix}${clean}`;
+}
+
+function renderHeroData() {
+  const heroImage = publicData.site?.heroImage;
+  const image = document.querySelector(".hero-media img");
+  if (image && heroImage) image.src = getPageRelativePath(heroImage);
+}
+
+function renderDirectionsData() {
+  const directions = Array.isArray(publicData.directions) ? publicData.directions : null;
+  const grid = document.querySelector(".destination-grid");
+  if (!grid || !directions) return;
+  grid.innerHTML = directions
+    .map((direction) => `
+      <article class="destination-card">
+        <img src="${escapeHtml(getPageRelativePath(direction.image))}" width="900" height="1200" loading="lazy" decoding="async" alt="${escapeHtml(localized(direction.title))}" />
+        <div>
+          <h3>${escapeHtml(localized(direction.title))}</h3>
+          <p>${escapeHtml(localized(direction.description))}</p>
+        </div>
+      </article>
+    `)
+    .join("");
+}
+
+function renderFaqData() {
+  const faq = Array.isArray(publicData.faq) ? publicData.faq : null;
+  const list = document.querySelector(".faq-list");
+  if (!list || !faq) return;
+  list.innerHTML = faq
+    .map((item, index) => `
+      <article class="faq-item ${index === 0 ? "is-open" : ""}">
+        <button class="faq-question" type="button" aria-expanded="${index === 0 ? "true" : "false"}">
+          <span>${escapeHtml(localized(item.question))}</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>${escapeHtml(localized(item.answer))}</p>
+          </div>
+        </div>
+      </article>
+    `)
+    .join("");
+  setupFaqToggles(list);
+}
+
+function contactHref(kind, value) {
+  if (!value) return "";
+  if (kind === "email") return `mailto:${value}?subject=Rental%20request`;
+  if (kind === "whatsapp") return `https://wa.me/${String(value).replace(/[^\d]/g, "")}`;
+  if (kind === "instagram") return value;
+  return value;
+}
+
+function renderContactsData() {
+  const contacts = publicData.contacts;
+  if (!contacts) return;
+  const footerBrand = document.querySelector(".footer-brand p");
+  if (footerBrand) footerBrand.textContent = localized(contacts.footerText);
+  const footerCopy = document.querySelector("[data-i18n='footer.copy']");
+  if (footerCopy) footerCopy.textContent = localized(contacts.footerCopy);
+
+  document.querySelectorAll(".footer-contacts p").forEach((node) => {
+    const icon = node.querySelector(".material-symbols-outlined")?.textContent.trim();
+    if (icon === "phone") node.lastChild.textContent = contacts.whatsapp || "";
+    if (icon === "mail") node.lastChild.textContent = contacts.email || "";
+    if (icon === "photo_camera") {
+      const instagramHref = contactHref("instagram", contacts.links?.instagram || contacts.instagram);
+      const link = node.querySelector("a");
+      if (link && instagramHref) {
+        link.href = instagramHref;
+        link.textContent = "Instagram";
+      } else if (node.lastChild) {
+        node.lastChild.textContent = instagramHref ? "Instagram" : "";
+      }
+    }
+    if (icon === "location_on") node.lastChild.textContent = localized(contacts.address);
+  });
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+    const href = contactHref("whatsapp", contacts.whatsapp);
+    if (href) link.href = href;
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+    const href = contactHref("email", contacts.email);
+    if (href) link.href = href;
+  });
+  document.querySelectorAll('a[href*="instagram.com"]').forEach((link) => {
+    const href = contactHref("instagram", contacts.links?.instagram || contacts.instagram);
+    if (href) link.href = href;
+  });
+}
+
+function renderDynamicContent() {
+  renderHeroData();
+  renderDirectionsData();
+  renderFaqData();
+  renderContactsData();
 }
 
 function setOptions(selector, labels) {
@@ -396,11 +481,16 @@ document.addEventListener("click", (event) => {
 
 function getAssetImageSrc(image) {
   if (/^(https?:|data:|blob:)/.test(image)) return image;
-  const fileName = image.replace(/^\/?assets\/images\//, "");
+  const clean = image.replace(/^\//, "");
   const imageBase = window.location.pathname.includes("/catalog")
+    ? "../"
+    : "";
+  if (clean.startsWith("uploads/") || clean.startsWith("assets/images/")) return `${imageBase}${clean}`;
+  const fileName = clean.replace(/^assets\/images\//, "");
+  const legacyImageBase = window.location.pathname.includes("/catalog")
     ? "../assets/images/"
     : "assets/images/";
-  return `${imageBase}${fileName}`;
+  return `${legacyImageBase}${fileName}`;
 }
 
 function getCarImageSrc(car, index = 0) {
@@ -408,12 +498,18 @@ function getCarImageSrc(car, index = 0) {
   return getAssetImageSrc(images[index] ?? images[0]);
 }
 
+function toAbsoluteUrl(src) {
+  if (!src) return "";
+  if (/^(https?:|data:|blob:)/.test(src)) return src;
+  return new URL(src, window.location.href).href;
+}
+
 function getCarImagePosition(car, index = 0) {
   return Array.isArray(car.imagePositions) ? car.imagePositions[index] ?? car.imagePositions[0] ?? "center" : "center";
 }
 
 function getCarImageBg(car, index = 0) {
-  return `url("${getCarImageSrc(car, index)}")`;
+  return `url("${toAbsoluteUrl(getCarImageSrc(car, index))}")`;
 }
 
 function formatCarPrice(car) {
@@ -444,14 +540,15 @@ function createCarCard(car) {
   const priceNote = currentLanguage === "en" ? car.priceNoteEn : car.priceNote;
   const images = Array.isArray(car.images) && car.images.length > 0 ? car.images : [car.image];
   const hasGallery = images.length > 1;
+  const safeName = escapeHtml(car.name);
   const article = document.createElement("article");
   article.className = "car-card";
   article.dataset.carId = car.id;
   article.dataset.imageIndex = "0";
   article.innerHTML = `
     <div class="car-image" data-gallery-size="${images.length}" style='--car-image-bg: ${getCarImageBg(car, 0)};'>
-      <img src="${getCarImageSrc(car)}" alt="${car.name}" data-car-photo style="object-position: ${getCarImagePosition(car, 0)};" />
-      <span class="badge ${badgeClass[car.badge] ?? "badge-dark"}">${className}</span>
+      <img src="${escapeHtml(getCarImageSrc(car))}" alt="${safeName}" loading="lazy" decoding="async" data-car-photo style="object-position: ${escapeHtml(getCarImagePosition(car, 0))};" />
+      <span class="badge ${badgeClass[car.badge] ?? "badge-dark"}">${escapeHtml(className)}</span>
       ${hasGallery ? `
         <button class="car-gallery-button car-gallery-button--prev" type="button" data-gallery-direction="-1" aria-label="Предыдущее фото">
           <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
@@ -466,22 +563,22 @@ function createCarCard(car) {
     </div>
     <div class="car-body">
       <div class="car-title-row">
-        <h3>${car.name}</h3>
+        <h3>${safeName}</h3>
         <p class="price">
-          <strong>${formatCarPrice(car)}</strong>
+          <strong>${escapeHtml(formatCarPrice(car))}</strong>
           ${hasCarPrice(car) ? `<span>${labels.perDay}</span>` : ""}
         </p>
       </div>
-      ${priceNote ? `<p class="price-note">${priceNote}</p>` : ""}
+      ${priceNote ? `<p class="price-note">${escapeHtml(priceNote)}</p>` : ""}
       <ul class="specs">
-        ${car.year ? `<li><span class="material-symbols-outlined">calendar_month</span>${labels.year(car.year)}</li>` : ""}
-        ${car.engine ? `<li><span class="material-symbols-outlined">speed</span>${car.engine}</li>` : ""}
-        <li><span class="material-symbols-outlined">settings</span>${transmission}</li>
-        <li><span class="material-symbols-outlined">local_gas_station</span>${fuel}</li>
-        <li><span class="material-symbols-outlined">groups</span>${labels.seats(car.seats)}</li>
-        <li><span class="material-symbols-outlined">ac_unit</span>${climate}</li>
+        ${car.year ? `<li><span class="material-symbols-outlined">calendar_month</span>${escapeHtml(labels.year(car.year))}</li>` : ""}
+        ${car.engine ? `<li><span class="material-symbols-outlined">speed</span>${escapeHtml(car.engine)}</li>` : ""}
+        <li><span class="material-symbols-outlined">settings</span>${escapeHtml(transmission)}</li>
+        <li><span class="material-symbols-outlined">local_gas_station</span>${escapeHtml(fuel)}</li>
+        <li><span class="material-symbols-outlined">groups</span>${escapeHtml(labels.seats(car.seats))}</li>
+        <li><span class="material-symbols-outlined">ac_unit</span>${escapeHtml(climate)}</li>
       </ul>
-      <button class="button button-ghost js-book-car" type="button" data-car-id="${car.id}">${labels.book}</button>
+      <button class="button button-ghost js-book-car" type="button" data-car-id="${escapeHtml(car.id)}">${labels.book}</button>
     </div>
   `;
   return article;
@@ -526,7 +623,7 @@ function switchCarPhoto(card, direction) {
     const nextSrc = getCarImageSrc(car, nextIndex);
     image.src = nextSrc;
     image.style.objectPosition = getCarImagePosition(car, nextIndex);
-    image.closest(".car-image")?.style.setProperty("--car-image-bg", `url("${nextSrc}")`);
+    image.closest(".car-image")?.style.setProperty("--car-image-bg", `url("${toAbsoluteUrl(nextSrc)}")`);
     image.classList.remove("is-switching");
   }, 120);
 
@@ -596,7 +693,22 @@ document.querySelectorAll('a[href="catalog/index.html"], a[href="../index.html"]
   });
 });
 
+function setupFaqToggles(scope = document) {
+  scope.querySelectorAll(".faq-question").forEach((button) => {
+    if (button.dataset.faqReady === "true") return;
+    button.dataset.faqReady = "true";
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      const isOpen = item?.classList.toggle("is-open") ?? false;
+      button.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+}
+
+setupFaqToggles();
+
 document.querySelectorAll(".faq-question").forEach((button) => {
+  if (button.dataset.faqReady === "true") return;
   button.addEventListener("click", () => {
     const item = button.closest(".faq-item");
     const isOpen = item?.classList.toggle("is-open") ?? false;
@@ -608,6 +720,140 @@ bookingForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" });
 });
+
+function padDatePart(value) {
+  return String(value).padStart(2, "0");
+}
+
+function formatDisplayDate(date) {
+  return `${padDatePart(date.getDate())}.${padDatePart(date.getMonth() + 1)}.${date.getFullYear()}`;
+}
+
+function formatIsoDate(date) {
+  return `${date.getFullYear()}-${padDatePart(date.getMonth() + 1)}-${padDatePart(date.getDate())}`;
+}
+
+function parseDisplayDate(value) {
+  const match = String(value || "").match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (!match) return null;
+  const date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function closeDatePickers(except) {
+  document.querySelectorAll(".date-popover.is-open").forEach((popover) => {
+    if (popover !== except) popover.classList.remove("is-open");
+  });
+}
+
+function renderDatePicker(input, viewDate = parseDisplayDate(input.value) || new Date()) {
+  const field = input.closest(".field");
+  if (!field) return;
+
+  let popover = field.querySelector(".date-popover");
+  if (!popover) {
+    popover = document.createElement("div");
+    popover.className = "date-popover";
+    field.append(popover);
+  }
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  input.dataset.viewYear = String(year);
+  input.dataset.viewMonth = String(month);
+
+  const monthNames = currentLanguage === "en"
+    ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    : ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  const weekDays = currentLanguage === "en"
+    ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+    : ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+  const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const selectedIso = input.dataset.iso || "";
+  const todayIso = formatIsoDate(new Date());
+  const cells = [];
+
+  for (let i = 0; i < firstDay; i += 1) cells.push('<span class="date-popover__empty"></span>');
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const date = new Date(year, month, day);
+    const iso = formatIsoDate(date);
+    cells.push(`
+      <button class="date-popover__day${iso === selectedIso ? " is-selected" : ""}${iso === todayIso ? " is-today" : ""}" type="button" data-date-value="${iso}">
+        ${day}
+      </button>
+    `);
+  }
+
+  popover.innerHTML = `
+    <div class="date-popover__header">
+      <button type="button" data-date-nav="-1" aria-label="${currentLanguage === "en" ? "Previous month" : "Предыдущий месяц"}">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+      <strong>${monthNames[month]} ${year}</strong>
+      <button type="button" data-date-nav="1" aria-label="${currentLanguage === "en" ? "Next month" : "Следующий месяц"}">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+    <div class="date-popover__weekdays">${weekDays.map((day) => `<span>${day}</span>`).join("")}</div>
+    <div class="date-popover__grid">${cells.join("")}</div>
+  `;
+
+  popover.querySelectorAll("[data-date-nav]").forEach((button) => {
+    button.addEventListener("click", () => {
+      renderDatePicker(input, new Date(year, month + Number(button.dataset.dateNav), 1));
+      field.querySelector(".date-popover")?.classList.add("is-open");
+    });
+  });
+
+  popover.querySelectorAll("[data-date-value]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const [selectedYear, selectedMonth, selectedDay] = button.dataset.dateValue.split("-").map(Number);
+      const selectedDate = new Date(selectedYear, selectedMonth - 1, selectedDay);
+      input.value = formatDisplayDate(selectedDate);
+      input.dataset.iso = button.dataset.dateValue;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      closeDatePickers();
+    });
+  });
+}
+
+function setupDatePickers(scope = document) {
+  scope.querySelectorAll("[data-date-input]").forEach((input) => {
+    renderDatePicker(input);
+    input.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const popover = input.closest(".field")?.querySelector(".date-popover");
+      renderDatePicker(input, new Date(Number(input.dataset.viewYear), Number(input.dataset.viewMonth), 1));
+      closeDatePickers(popover);
+      popover?.classList.toggle("is-open");
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDatePickers();
+    });
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest?.(".date-popover, [data-date-input]")) return;
+  closeDatePickers();
+});
+
+async function sendBookingRequest(payload) {
+  const response = await fetch("/api/send-telegram", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok || result.ok === false) {
+    throw new Error(result.error || `HTTP ${response.status}`);
+  }
+
+  return result;
+}
 
 function ensureBookingModal() {
   let modal = document.querySelector(".booking-modal");
@@ -629,24 +875,30 @@ function ensureBookingModal() {
         <input type="hidden" name="car" />
         <label class="field">
           <span>${currentLanguage === "en" ? "Name" : "Имя"}</span>
-          <span class="control"><input type="text" name="name" required placeholder="${currentLanguage === "en" ? "Your name" : "Ваше имя"}" /></span>
+          <span class="control"><input type="text" name="name" required autocomplete="name" placeholder="${currentLanguage === "en" ? "Your name" : "Ваше имя"}" /></span>
         </label>
         <label class="field">
           <span>${currentLanguage === "en" ? "Phone" : "Телефон"}</span>
-          <span class="control"><input type="tel" name="phone" required placeholder="+995" /></span>
+          <span class="control"><input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+995" /></span>
         </label>
         <label class="field">
-          <span>Telegram / WhatsApp</span>
+          <span>Instagram / WhatsApp</span>
           <span class="control"><input type="text" name="messenger" placeholder="@username ${currentLanguage === "en" ? "or phone" : "или номер"}" /></span>
         </label>
         <div class="modal-form__dates">
           <label class="field">
             <span>${currentLanguage === "en" ? "Start date" : "Дата начала аренды"}</span>
-            <span class="control"><input type="date" name="startDate" /></span>
+            <span class="control date-control">
+              <input type="text" name="startDate" readonly autocomplete="off" data-date-input placeholder="${currentLanguage === "en" ? "dd.mm.yyyy" : "дд.мм.гггг"}" />
+              <span class="material-symbols-outlined date-control__icon" aria-hidden="true">calendar_month</span>
+            </span>
           </label>
           <label class="field">
             <span>${currentLanguage === "en" ? "Return date" : "Дата возврата"}</span>
-            <span class="control"><input type="date" name="endDate" /></span>
+            <span class="control date-control">
+              <input type="text" name="endDate" readonly autocomplete="off" data-date-input placeholder="${currentLanguage === "en" ? "dd.mm.yyyy" : "дд.мм.гггг"}" />
+              <span class="material-symbols-outlined date-control__icon" aria-hidden="true">calendar_month</span>
+            </span>
           </label>
         </div>
         <label class="field">
@@ -659,18 +911,62 @@ function ensureBookingModal() {
     </section>
   `;
   document.body.append(modal);
+  setupDatePickers(modal);
 
   modal.querySelectorAll("[data-close-modal]").forEach((control) => {
     control.addEventListener("click", closeBookingModal);
   });
 
-  modal.querySelector(".modal-form")?.addEventListener("submit", (event) => {
+  modal.querySelector(".modal-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     const success = modal.querySelector(".form-success");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton?.textContent || "";
+    const formData = new FormData(form);
+    const selectedCar = String(formData.get("car") || "");
+    const payload = Object.fromEntries(formData.entries());
+    payload.page = window.location.href;
+
     if (success) {
-      success.textContent = currentLanguage === "en"
-        ? "Request sent. We will contact you shortly."
-        : "Заявка отправлена. Мы свяжемся с вами в ближайшее время.";
+      success.classList.remove("is-error");
+      success.textContent = currentLanguage === "en" ? "Sending..." : "Отправляем...";
+    }
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = currentLanguage === "en" ? "Sending..." : "Отправляем...";
+    }
+
+    try {
+      await sendBookingRequest(payload);
+
+      form.reset();
+      const carInput = form.querySelector('input[name="car"]');
+      if (carInput) carInput.value = selectedCar;
+      if (success) {
+        success.classList.remove("is-error");
+        success.textContent = currentLanguage === "en"
+          ? "Request sent. We will contact you shortly."
+          : "Заявка отправлена. Мы свяжемся с вами в ближайшее время.";
+      }
+    } catch (error) {
+      console.error("Booking request failed:", error);
+      if (success) {
+        success.classList.add("is-error");
+        const reason = error instanceof Error && error.message ? ` ${error.message}` : "";
+        success.textContent = currentLanguage === "en"
+          ? `Could not send the request.${reason}`
+          : `Не удалось отправить заявку.${reason}`;
+      }
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
     }
   });
 
@@ -686,7 +982,7 @@ function openBookingModal(carId) {
   const success = modal.querySelector(".form-success");
 
   if (selectedCar) selectedCar.textContent = car?.name ?? "Автомобиль";
-  if (carInput) carInput.value = car?.name ?? "";
+  if (carInput) carInput.value = car ? `${car.name} (${car.id})` : "";
   if (success) success.textContent = "";
 
   modal.classList.add("is-open");
